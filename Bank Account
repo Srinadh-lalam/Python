@@ -1,0 +1,26 @@
+class bank:
+    def __init__(self, acc_no, acc_bal, acc_holder):
+        self.acc_no = acc_no
+        self.acc_bal = acc_bal
+        self.acc_holder = acc_holder
+
+    def credit(self, amo1):
+        print(f"Your amount {amo1} is added to your account no {self.acc_no}, whose account holder is {self.acc_holder}")
+        total_amount = self.acc_bal + amo1
+        print(total_amount)
+        self.acc_bal = total_amount
+        print(f"Total balance in your account is {total_amount}")
+
+    def debit(self, amo2):
+        if self.acc_bal > amo2:
+            print(f"Your amount {amo2} is taken from your account no {self.acc_no}, whose account holder is {self.acc_holder}")
+            total_amount = self.acc_bal - amo2
+            print(total_amount)
+            self.acc_bal = total_amount
+        else:
+            print("Sorry, account balance is not sufficient")
+
+
+sb = bank(131203, 50000, "srinadh")
+sb.credit(50000)
+sb.debit(110000)
